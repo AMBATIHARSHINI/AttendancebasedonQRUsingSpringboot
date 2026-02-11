@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><title>Upload QR</title></head>
+<body style="text-align:center;">
+<h2>Upload Your QR Code to Mark Attendance</h2>
+<form method="post" action="/uploadQR" enctype="multipart/form-data">
+    <input type="file" name="file" accept="image/*" required><br><br>
+    <input type="submit" value="Upload">
+</form>
+</body>
+</html>

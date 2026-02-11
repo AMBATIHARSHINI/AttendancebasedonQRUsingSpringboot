@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Registration Successful</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f4f4f9;
+            color: #333;
+            padding-top: 50px;
+        }
+        .card {
+            background: white;
+            display: inline-block;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.2);
+        }
+        img {
+            margin-top: 20px;
+            width: 250px;
+            height: 250px;
+            border-radius: 10px;
+        }
+        a {
+            display: inline-block;
+            margin-top: 25px;
+            text-decoration: none;
+            color: white;
+            background-color: #4CAF50;
+            padding: 10px 25px;
+            border-radius: 5px;
+        }
+        a:hover {
+            background-color: #388E3C;
+        }
+    </style>
+</head>
+<body>
+<div class="card">
+    <h2>🎉 Registration Successful!</h2>
+    <h3>Welcome, <span th:text="${name}">User</span> 👋</h3>
+
+    <div th:if="${qrPath}">
+        <p>Your QR Code (keep it safe):</p>
+        <img th:src="@{${qrPath}}" alt="QR Code">
+    </div>
+
+    <div th:if="${qrPath == null}">
+        <p>⚠️ QR Code not found. Please try registering again.</p>
+    </div>
+
+    <a href="/login">Proceed to Login</a>
+</div>
+</body>
+</html>
